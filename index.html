@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Rezyume, prezentatsiya va mustaqil ish buyurtma qiling.">
+  <title>Rezyume.uz — Buyurtma berish</title>
+  <style>
+    :root {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f5f8fc;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .customer-page {
+      min-height: 100vh;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border-radius: 24px;
+      padding: 22px 18px;
+      margin-bottom: 24px;
+      color: white;
+      background: linear-gradient(135deg, #1878d5, #2da4ec);
+      box-shadow: 0 14px 30px rgba(28, 130, 209, .18);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border: 30px solid rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      right: -95px;
+      top: -90px;
+    }
+
+    .brand-mark {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #258bd8;
+      background: white;
+      font-size: 25px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(0, 77, 145, .14);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      font-size: 12px;
+      letter-spacing: 1.7px;
+      font-weight: 800;
+      opacity: .82;
+    }
+
+    .hero-copy h1 {
+      max-width: 400px;
+      margin: 0 0 9px;
+      font-size: clamp(20px, 5.2vw, 27px);
+      line-height: 1.25;
+    }
+
+    .hero-copy h1 span {
+      color: #dff5ff;
+    }
+
+    .hero-copy>p:last-child {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      opacity: .92;
+    }
+
+    .section-title {
+      margin: 0 0 12px 2px;
+      font-size: 18px;
+    }
+
+    .service-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .service-card {
+      width: 100%;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border: 1px solid #e7edf5;
+      border-radius: 18px;
+      padding: 12px 13px;
+      color: #172033;
+      background: white;
+      text-align: left;
+      box-shadow: 0 5px 18px rgba(45, 78, 115, .055);
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 24px rgba(45, 78, 115, .11);
+    }
+
+    .service-card:active {
+      transform: scale(.985);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      font-size: 24px;
+    }
+
+    .service-icon.blue {
+      background: #edf5ff;
+    }
+
+    .service-icon.violet {
+      background: #f2efff;
+    }
+
+    .service-icon.orange {
+      background: #fff3e8;
+    }
+
+    .service-icon.green {
+      background: #eaf8f1;
+    }
+
+    .service-card h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: #2388d1;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .arrow {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      margin-left: auto;
+      border-radius: 50%;
+      color: #93a1b3;
+      background: #f4f7fa;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(19, 38, 62, .38);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 24px;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 20px 60px rgba(20, 44, 74, .24);
+      animation: rise .22s ease-out;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .modal-label {
+      margin: 0 0 3px;
+      color: #8a96a7;
+      font-size: 12px;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .close-button {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      color: #6c7787;
+      background: #f1f4f7;
+      font-size: 23px;
+    }
+
+    .selected-price {
+      display: inline-block;
+      margin: 14px 0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      color: #167ec5;
+      background: #edf6ff;
+      font-weight: 800;
+    }
+
+    .modal form,
+    .login-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .modal label,
+    .login-card label {
+      display: grid;
+      gap: 7px;
+      color: #59677a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .modal input,
+    .modal textarea,
+    .login-card input {
+      width: 100%;
+      border: 1px solid #dfe6ef;
+      border-radius: 12px;
+      padding: 12px 13px;
+      outline: none;
+      color: #172033;
+      background: #fbfcfe;
+    }
+
+    .modal textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .modal input:focus,
+    .modal textarea:focus,
+    .login-card input:focus {
+      border-color: #318fd2;
+      box-shadow: 0 0 0 3px rgba(49, 143, 210, .1);
+    }
+
+    .primary-button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      color: white;
+      background: linear-gradient(135deg, #1e82ca, #38a8df);
+      font-weight: 800;
+    }
+
+    .primary-button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .form-error {
+      margin: 0;
+      color: #c83d50;
+      font-size: 13px;
+    }
+
+    .success-state {
+      text-align: center;
+      padding: 10px 4px 2px;
+    }
+
+    .success-check {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      color: white;
+      background: #32b77a;
+      font-size: 34px;
+    }
+
+    .success-state p {
+      max-width: 360px;
+      margin: 10px auto 18px;
+      color: #68778a;
+      line-height: 1.55;
+    }
+
+    .success-state .primary-button {
+      width: 100%;
+    }
+
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #eef4fa;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 22px;
+      padding: 28px;
+      background: white;
+      box-shadow: 0 16px 45px rgba(45, 78, 115, .12);
+    }
+
+    .login-card .brand-mark {
+      margin: 0 auto 2px;
+    }
+
+    .login-card h1 {
+      margin: 0 0 4px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .admin-page {
+      min-height: 100vh;
+      background: #f2f5f9;
+    }
+
+    .admin-header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid #e3e8ef;
+      background: white;
+    }
+
+    .admin-header>div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark.small {
+      width: 38px;
+      height: 38px;
+      flex-basis: 38px;
+      border-radius: 11px;
+      background: #eaf5ff;
+    }
+
+    .admin-header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .logout-button {
+      border: 1px solid #dfe6ef;
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: #647286;
+      background: white;
+    }
+
+    .admin-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .admin-toolbar p {
+      margin: 0 0 3px;
+      color: #8591a1;
+      font-size: 13px;
+    }
+
+    .admin-toolbar h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .password-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .password-form input {
+      width: 150px;
+      border: 1px solid #dfe6ef;
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+
+    .password-form button {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      color: white;
+      background: #238bd2;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e3e8ef;
+      border-radius: 14px;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #edf1f5;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      color: #778498;
+      background: #f9fbfd;
+      font-size: 12px;
+    }
+
+    .completed-row {
+      opacity: .58;
+    }
+
+    .check-button {
+      width: 30px;
+      height: 30px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      color: white;
+      background: white;
+      font-weight: 900;
+    }
+
+    .check-button.done {
+      border-color: #32b77a;
+      background: #32b77a;
+    }
+
+    .delete-button {
+      border: 1px solid #f1c7ce;
+      border-radius: 8px;
+      padding: 6px 9px;
+      color: #b63849;
+      background: #fff7f8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      margin: 0;
+      padding: 45px;
+      color: #8995a5;
+      text-align: center;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .admin-header {
+        padding: 0 16px;
+      }
+
+      .admin-content {
+        padding: 18px 12px;
+      }
+
+      .admin-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .password-form {
+        width: 100%;
+      }
+
+      .password-form input {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    :root {
+      --page: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --text: #172033;
+      --muted: #758399;
+      --line: #e3eaf2;
+      --input: #fbfcfe;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --page: #101827;
+      --surface: #182437;
+      --surface-soft: #1d2c42;
+      --text: #e7eef8;
+      --muted: #a4b2c5;
+      --line: #304158;
+      --input: #142033;
+      color-scheme: dark;
+    }
+
+    body,
+    .customer-page,
+    .login-page,
+    .admin-page {
+      color: var(--text);
+      background: var(--page);
+      transition: background-color .2s ease, color .2s ease;
+    }
+
+    .hero-card {
+      flex-direction: column;
+      gap: 16px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      box-shadow: 0 18px 38px rgba(27, 105, 181, .2);
+    }
+
+    .hero-topline {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-card::after {
+      pointer-events: none;
+    }
+
+    .service-card,
+    .modal,
+    .login-card,
+    .admin-header,
+    .table-wrap {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--line);
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(45, 78, 115, .12);
+    }
+
+    .service-card h3,
+    .modal h2,
+    .admin-header h1,
+    .admin-toolbar h2,
+    .login-card h1 {
+      color: var(--text);
+    }
+
+    .modal-label,
+    .success-state p,
+    .admin-toolbar p {
+      color: var(--muted);
+    }
+
+    .modal input,
+    .modal textarea,
+    .login-card input,
+    .password-form input,
+    .filters-bar input,
+    .filters-bar select,
+    .status-select {
+      color: var(--text);
+      background: var(--input);
+      border-color: var(--line);
+    }
+
+    .admin-header,
+    .table-wrap,
+    th,
+    td {
+      border-color: var(--line);
+    }
+
+    th {
+      color: var(--muted);
+      background: var(--surface-soft);
+    }
+
+    td {
+      color: var(--text);
+    }
+
+    .login-card label {
+      color: var(--muted);
+    }
+
+    .theme-toggle,
+    .logout-button,
+    .secondary-button {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      background: var(--surface);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .hero-card .theme-toggle {
+      border-color: rgba(255, 255, 255, .4);
+      color: white;
+      background: rgba(255, 255, 255, .14);
+    }
+
+    .admin-header .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filters-bar {
+      display: grid;
+      grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 0 0 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .filters-bar input,
+    .filters-bar select,
+    .status-select {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font: inherit;
+    }
+
+    .status-select {
+      min-width: 130px;
+      font-size: 12px;
+    }
+
+    .status-new {
+      color: #a96a08;
+    }
+
+    .status-in_progress {
+      color: #2273bc;
+    }
+
+    .status-completed {
+      color: #168352;
+    }
+
+    .result-count {
+      margin: 0 0 9px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    :root[data-theme="dark"] .service-icon.blue {
+      background: #203a59;
+    }
+
+    :root[data-theme="dark"] .service-icon.violet {
+      background: #342d51;
+    }
+
+    :root[data-theme="dark"] .service-icon.orange {
+      background: #493627;
+    }
+
+    :root[data-theme="dark"] .service-icon.green {
+      background: #214638;
+    }
+
+    :root[data-theme="dark"] .brand-mark.small {
+      background: #203a59;
+    }
+
+    :root[data-theme="dark"] .delete-button {
+      border-color: #70404b;
+      color: #ff9aa7;
+      background: #38252d;
+    }
+
+    @media (max-width: 600px) {
+      .hero-card {
+        padding: 16px;
+        border-radius: 20px;
+      }
+
+      .admin-header {
+        height: auto;
+        min-height: 68px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .admin-header .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .theme-toggle,
+      .logout-button,
+      .secondary-button {
+        padding: 8px;
+        font-size: 12px;
+      }
+
+      .filters-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .filters-bar input {
+        grid-column: 1 / -1;
+      }
+
+      .admin-content {
+        padding: 16px 12px;
+      }
+
+      .admin-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .password-form {
+        width: 100%;
+      }
+
+      .password-form input {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .modal-backdrop {
+        padding: 10px;
+      }
+
+      .modal {
+        max-height: calc(100dvh - 20px);
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .filters-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .filters-bar input {
+        grid-column: auto;
+      }
+
+      .admin-header .header-actions {
+        justify-content: space-between;
+      }
+
+      .theme-toggle,
+      .logout-button,
+      .secondary-button {
+        padding: 8px 7px;
+      }
+    }
+
+    .modal {
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .table-wrap {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    @media (min-width: 700px) {
+      .customer-page {
+        max-width: 860px;
+        padding: 38px 24px 56px;
+      }
+
+      .hero-card {
+        padding: 28px;
+        margin-bottom: 30px;
+      }
+
+      .hero-copy h1 {
+        max-width: 700px;
+        font-size: clamp(30px, 4vw, 42px);
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .service-card {
+        min-height: 100px;
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .customer-page {
+        padding: 14px 12px 32px;
+      }
+
+      .admin-header {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+
+      .theme-toggle,
+      .logout-button {
+        padding: 7px 6px;
+        font-size: 11px;
+      }
+    }
+
+    html,
+    body,
+    #app {
+      width: 100%;
+      min-width: 0;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    .customer-page,
+    .hero-copy {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .hero-copy h1,
+    .service-card h3 {
+      overflow-wrap: anywhere;
+    }
+
+    .service-card > div:nth-child(2) {
+      min-width: 0;
+    }
+
+    @media (max-width: 600px) {
+      .customer-page {
+        padding: 12px 10px 24px;
+      }
+
+      .hero-card {
+        gap: 12px;
+        margin-bottom: 20px;
+        padding: 14px;
+        border-radius: 18px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(18px, 5.4vw, 22px);
+        line-height: 1.22;
+      }
+
+      .hero-copy > p:last-child {
+        font-size: 13px;
+      }
+
+      .section-title {
+        margin-bottom: 10px;
+        font-size: 17px;
+      }
+
+      .service-grid {
+        gap: 9px;
+      }
+
+      .service-card {
+        min-height: 72px;
+        gap: 10px;
+        padding: 9px 10px;
+        border-radius: 15px;
+      }
+
+      .service-icon {
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        border-radius: 13px;
+        font-size: 21px;
+      }
+
+      .service-card h3 {
+        font-size: clamp(14px, 4vw, 16px);
+      }
+
+      .service-card p {
+        font-size: 13px;
+      }
+
+      .arrow {
+        width: 25px;
+        height: 25px;
+        flex: 0 0 25px;
+      }
+
+      .modal-backdrop {
+        padding: 10px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      .modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 20px);
+        padding: 16px;
+        border-radius: 20px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .customer-page {
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+
+      .hero-card {
+        padding: 12px;
+      }
+
+      .hero-copy h1 {
+        font-size: 18px;
+      }
+
+      .theme-toggle {
+        padding: 7px 8px;
+        font-size: 11px;
+      }
+
+      .service-card {
+        gap: 8px;
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script>
+    // Netlify uchun backend joylangach, manzilni shu yerga yozing:
+    // window.REZYUME_API_URL = "https://api.example.com";
+    const localApi = ["localhost", "127.0.0.1"].includes(location.hostname)
+      ? "http://localhost:4173"
+      : "";
+    const API_BASE = (window.REZYUME_API_URL || localApi).replace(/\/$/, "");
+    const services = [
+      { name: "Rezyume", price: 3000, icon: "📄", color: "blue" },
+      { name: "Prezentatsiya", price: 4000, icon: "📊", color: "violet" },
+      { name: "Mustaqil ish", price: 5000, icon: "📚", color: "orange" },
+      { name: "Referat/Kurs ishi", price: 5000, icon: "🎓", color: "green" }
+    ];
+    const app = document.getElementById("app");
+    let selectedService = null;
+    let adminPassword = sessionStorage.getItem("adminPassword") || "";
+    let orders = [];
+    const filters = { search: "", service: "all", status: "all", sort: "newest" };
+    const statusLabels = { new: "Yangi", in_progress: "Jarayonda", completed: "Tugatildi" };
+    document.documentElement.dataset.theme = localStorage.getItem("rezyume-theme") || "light";
+    app.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-theme-toggle]");
+      if (!button) return;
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem("rezyume-theme", nextTheme);
+      app.querySelectorAll("[data-theme-toggle]").forEach((toggle) => {
+        toggle.textContent = nextTheme === "dark" ? "☀️ Yorug‘ rejim" : "🌙 Qorong‘i rejim";
+      });
+    });
+
+    function orderStatus(order) {
+      return order.status || (order.completed ? "completed" : "new");
+    }
+
+    function filteredOrders() {
+      const query = filters.search.trim().toLocaleLowerCase("uz-UZ");
+      return orders.filter((order) => {
+        const matchesSearch = !query || [order.service, order.topic, order.contact]
+          .some((value) => String(value).toLocaleLowerCase("uz-UZ").includes(query));
+        const matchesService = filters.service === "all" || order.service === filters.service;
+        const matchesStatus = filters.status === "all" || orderStatus(order) === filters.status;
+        return matchesSearch && matchesService && matchesStatus;
+      }).sort((a, b) => {
+        const difference = new Date(a.createdAt) - new Date(b.createdAt);
+        return filters.sort === "oldest" ? difference : -difference;
+      });
+    }
+
+    function money(amount) {
+      return new Intl.NumberFormat("uz-UZ").format(amount) + " so‘m";
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+    async function api(path, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (adminPassword) headers.Authorization = "Bearer " + adminPassword;
+      const response = await fetch(API_BASE + path, { ...options, headers });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (response.status === 404 || response.status === 405) {
+          throw new Error("Buyurtmalar uchun backend API ulanmagan. Netlifyga joylashda backend serverini ham sozlash kerak.");
+        }
+        throw new Error(data.error || "So‘rov bajarilmadi. Qayta urinib ko‘ring.");
+      }
+      return data;
+    }
+    function renderHome() {
+      app.innerHTML = `
+          <main class="customer-page">
+            <section class="hero-card">
+              <div class="hero-topline">
+                <div class="brand-mark">R</div>
+                <button class="theme-toggle" type="button" data-theme-toggle>${document.documentElement.dataset.theme === "dark" ? "☀️ Yorug‘ rejim" : "🌙 Qorong‘i rejim"}</button>
+              </div>
+              <div class="hero-copy">
+                <p class="eyebrow">REZYUME.UZ</p>
+                <h1>Mustaqil ish, Prezentatsiya va Rezyumelar — <span>3 000 so‘mdan!</span></h1>
+                <p>To‘lovni buyurtmangiz tayyor bo‘lgach amalga oshirasiz. Tez, sifatli va hamyonbop narxlarda tayyorlab beramiz.</p>
+              </div>
+            </section>
+            <section>
+              <h2 class="section-title">Xizmatlar</h2>
+              <div class="service-grid">${services.map((service, index) => `
+                <button class="service-card" type="button" data-service="${index}">
+                  <div class="service-icon ${service.color}">${service.icon}</div>
+                  <div><h3>${service.name}</h3><p>${money(service.price)}</p></div>
+                  <span class="arrow">›</span>
+                </button>`).join("")}
+              </div>
+            </section>
+          </main>
+          <div id="modal-root"></div>`;
+      app.querySelectorAll("[data-service]").forEach((button) => {
+        button.addEventListener("click", () => openOrder(services[Number(button.dataset.service)]));
+      });
+    }
+    function openOrder(service) {
+      selectedService = service;
+      renderOrderModal();
+    }
+    function renderOrderModal(success = false, error = "") {
+      const modalRoot = document.getElementById("modal-root");
+      modalRoot.innerHTML = `
+          <div class="modal-backdrop" id="modal-backdrop">
+            <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+              ${success ? `
+                <div class="success-state">
+                  <div class="success-check">✓</div>
+                  <h2 id="modal-title">Buyurtmangiz qabul qilindi!</h2>
+                  <p>2 soat ichida hammasi tayyor bo‘ladi va Telegramingizga yuboramiz.</p>
+                  <button class="primary-button" id="close-modal">Yopish</button>
+                </div>` : `
+                <div class="modal-header">
+                  <div><p class="modal-label">Xizmat</p><h2 id="modal-title">${escapeHtml(serviceName())}</h2></div>
+                  <button class="close-button" id="close-modal" aria-label="Yopish">×</button>
+                </div>
+                <div class="selected-price">${money(selectedService.price)}</div>
+                <form id="order-form">
+                  <label>Mavzu yoki tavsif
+                    <textarea name="topic" placeholder="Buyurtma haqida qisqacha yozing..." required></textarea>
+                  </label>
+                  <label>Telegram username yoki telefon raqami
+                    <input name="contact" placeholder="@username yoki +998..." required>
+                  </label>
+                  <p class="form-error" id="order-error" role="alert">${escapeHtml(error)}</p>
+                  <button class="primary-button" type="submit">Buyurtma berish</button>
+                </form>`}
+            </section>
+          </div>`;
+      modalRoot.querySelector("#close-modal").addEventListener("click", () => { modalRoot.innerHTML = ""; });
+      modalRoot.querySelector("#modal-backdrop").addEventListener("click", (event) => {
+        if (event.target.id === "modal-backdrop") modalRoot.innerHTML = "";
+      });
+      const form = modalRoot.querySelector("#order-form");
+      if (form) form.addEventListener("submit", submitOrder);
+    }
+    function serviceName() {
+      return selectedService ? selectedService.name : "";
+    }
+    async function submitOrder(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button[type=submit]");
+      const errorBox = document.getElementById("order-error");
+      button.disabled = true;
+      button.textContent = "Yuborilmoqda...";
+      errorBox.textContent = "";
+      try {
+        await api("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service: selectedService.name,
+            topic: form.elements.topic.value,
+            contact: form.elements.contact.value
+          })
+        });
+        renderOrderModal(true);
+      } catch (error) {
+        errorBox.textContent = error.message;
+        button.disabled = false;
+        button.textContent = "Buyurtma berish";
+      }
+    }
+    function renderLogin(error = "") {
+      app.innerHTML = `
+          <main class="login-page">
+            <form class="login-card" id="login-form">
+              <div class="brand-mark">R</div>
+              <h1>Admin panel</h1>
+              <button class="theme-toggle" type="button" data-theme-toggle>${document.documentElement.dataset.theme === "dark" ? "☀️ Yorug‘ rejim" : "🌙 Qorong‘i rejim"}</button>
+              <label>Parol<input type="password" name="password" placeholder="Parolingizni kiriting" required></label>
+              <p class="form-error" role="alert">${escapeHtml(error)}</p>
+              <button class="primary-button">Kirish</button>
+            </form>
+          </main>`;
+      document.getElementById("login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        adminPassword = event.currentTarget.elements.password.value;
+        try {
+          await loadOrders();
+          sessionStorage.setItem("adminPassword", adminPassword);
+          renderAdmin();
+        } catch (err) {
+          adminPassword = "";
+          renderLogin(err.message);
+        }
+      });
+    }
+    async function loadOrders() {
+      orders = await api("/api/admin/orders");
+      orders = orders.map((order) => ({ ...order, status: orderStatus(order) }));
+    }
+    function renderOrderRows() {
+      const visibleOrders = filteredOrders();
+      const body = document.getElementById("orders-body");
+      const empty = document.getElementById("orders-empty");
+      const count = document.getElementById("result-count");
+      if (!body || !empty || !count) return;
+      count.textContent = `${visibleOrders.length} / ${orders.length} ta buyurtma`;
+      empty.hidden = visibleOrders.length > 0;
+      empty.textContent = orders.length
+        ? "Tanlangan filter bo‘yicha buyurtma topilmadi"
+        : "Hozircha buyurtmalar yo‘q";
+      body.innerHTML = visibleOrders.map((order) => `
+        <tr class="${orderStatus(order) === "completed" ? "completed-row" : ""}">
+          <td>${escapeHtml(order.service)}</td>
+          <td>${money(order.price)}</td>
+          <td>${escapeHtml(order.topic)}</td>
+          <td>${escapeHtml(order.contact)}</td>
+          <td>${new Date(order.createdAt).toLocaleString("uz-UZ")}</td>
+          <td>
+            <select class="status-select status-${orderStatus(order)}" data-status-order="${escapeHtml(order.id)}" aria-label="Buyurtma holati">
+              ${Object.entries(statusLabels).map(([value, label]) => `<option value="${value}" ${orderStatus(order) === value ? "selected" : ""}>${label}</option>`).join("")}
+            </select>
+          </td>
+          <td><button class="delete-button" data-delete-order="${escapeHtml(order.id)}">O‘chirish</button></td>
+        </tr>`).join("");
+
+      body.querySelectorAll("[data-status-order]").forEach((select) => select.addEventListener("change", async () => {
+        const order = orders.find((item) => item.id === select.dataset.statusOrder);
+        const previousStatus = orderStatus(order);
+        select.disabled = true;
+        try {
+          await api("/api/admin/orders/" + encodeURIComponent(order.id), {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: select.value })
+          });
+          order.status = select.value;
+          order.completed = select.value === "completed";
+          renderOrderRows();
+        } catch (err) {
+          select.value = previousStatus;
+          select.disabled = false;
+          document.getElementById("admin-error").textContent = err.message;
+        }
+      }));
+
+      body.querySelectorAll("[data-delete-order]").forEach((button) => button.addEventListener("click", async () => {
+        const order = orders.find((item) => item.id === button.dataset.deleteOrder);
+        if (!window.confirm(`${order.service} buyurtmasini o‘chirmoqchimisiz?`)) return;
+        button.disabled = true;
+        try {
+          await api("/api/admin/orders/" + encodeURIComponent(order.id), { method: "DELETE" });
+          orders = orders.filter((item) => item.id !== order.id);
+          renderOrderRows();
+        } catch (err) {
+          button.disabled = false;
+          document.getElementById("admin-error").textContent = err.message;
+        }
+      }));
+    }
+
+    function renderAdmin(error = "") {
+      app.innerHTML = `
+          <main class="admin-page">
+            <header class="admin-header">
+              <div><div class="brand-mark small">R</div><h1>Admin panel</h1></div>
+              <div class="header-actions">
+                <button class="theme-toggle" type="button" data-theme-toggle>${document.documentElement.dataset.theme === "dark" ? "☀️ Yorug‘ rejim" : "🌙 Qorong‘i rejim"}</button>
+                <button class="logout-button" id="logout">Chiqish</button>
+              </div>
+            </header>
+            <section class="admin-content">
+              <div class="admin-toolbar">
+                <div><p>Buyurtmalar</p><h2>${orders.length} ta</h2></div>
+                <form class="password-form" id="password-form">
+                  <input type="password" name="password" placeholder="Yangi parol" minlength="4" required>
+                  <button>Parolni o‘zgartirish</button>
+                </form>
+              </div>
+              <div class="filters-bar" aria-label="Buyurtmalarni filtrlash">
+                <input id="order-search" type="search" placeholder="Xizmat, mavzu yoki kontakt bo‘yicha qidirish" value="${escapeHtml(filters.search)}">
+                <select id="service-filter" aria-label="Xizmat bo‘yicha filter">
+                  <option value="all">Barcha xizmatlar</option>
+                  <option value="Rezyume">Rezyume</option>
+                  <option value="Prezentatsiya">Prezentatsiya</option>
+                  <option value="Mustaqil ish">Mustaqil ish</option>
+                  <option value="Referat/Kurs ishi">Referat/Kurs ishi</option>
+                </select>
+                <select id="status-filter" aria-label="Holat bo‘yicha filter">
+                  <option value="all">Barcha holatlar</option>
+                  <option value="new">Yangi</option>
+                  <option value="in_progress">Jarayonda</option>
+                  <option value="completed">Tugatildi</option>
+                </select>
+                <select id="sort-order" aria-label="Sana bo‘yicha saralash">
+                  <option value="newest">Yangi avval</option>
+                  <option value="oldest">Eski avval</option>
+                </select>
+              </div>
+              <p class="result-count" id="result-count"></p>
+              <p class="form-error" id="admin-error" role="alert">${escapeHtml(error)}</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Xizmat</th><th>Narx</th><th>Mavzu</th><th>Kontakt</th><th>Vaqt</th><th>Holat</th><th>Amal</th></tr></thead>
+                  <tbody id="orders-body"></tbody>
+                </table>
+                <p class="empty-state" id="orders-empty"></p>
+              </div>
+            </section>
+          </main>`;
+      document.getElementById("logout").addEventListener("click", () => {
+        sessionStorage.removeItem("adminPassword");
+        adminPassword = "";
+        renderLogin();
+      });
+      document.getElementById("password-form").addEventListener("submit", changePassword);
+      const search = document.getElementById("order-search");
+      const serviceFilter = document.getElementById("service-filter");
+      const statusFilter = document.getElementById("status-filter");
+      const sortOrder = document.getElementById("sort-order");
+      serviceFilter.value = filters.service;
+      statusFilter.value = filters.status;
+      sortOrder.value = filters.sort;
+      search.addEventListener("input", () => { filters.search = search.value; renderOrderRows(); });
+      serviceFilter.addEventListener("change", () => { filters.service = serviceFilter.value; renderOrderRows(); });
+      statusFilter.addEventListener("change", () => { filters.status = statusFilter.value; renderOrderRows(); });
+      sortOrder.addEventListener("change", () => { filters.sort = sortOrder.value; renderOrderRows(); });
+      renderOrderRows();
+    }
+    async function changePassword(event) {
+      event.preventDefault();
+      const password = event.currentTarget.elements.password.value;
+      try {
+        await api("/api/admin/password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
+        });
+        adminPassword = password;
+        sessionStorage.setItem("adminPassword", password);
+        renderAdmin("Parol muvaffaqiyatli o‘zgartirildi.");
+      } catch (err) {
+        document.getElementById("admin-error").textContent = err.message;
+      }
+    }
+    if (location.pathname.replace(/\/+$/, "") === "/admin") {
+      if (adminPassword) {
+        loadOrders().then(() => renderAdmin()).catch((error) => {
+          sessionStorage.removeItem("adminPassword");
+          adminPassword = "";
+          renderLogin(error.message);
+        });
+      } else renderLogin();
+    } else renderHome();
+  </script>
+</body>
+
+</html>
